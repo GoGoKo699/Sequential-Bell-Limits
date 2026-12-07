@@ -13,9 +13,10 @@ $$
 
 be independent uniform outputs at every interface. For $0\le p\le1$, define
 
+**(1)**
+
 $$
 P^{(p)}=(1-p)P+pU_{\mathrm{seq}}.
-\tag{1}
 $$
 
 This is a mixture of two valid time-ordered nonsignalling behaviors. Each pairwise marginal is
@@ -27,16 +28,18 @@ $$
 
 Every correlator, and hence every signed CHSH orientation, is multiplied by $1-p$. If $S_i$ is the largest CHSH orientation of $P_i$, then
 
+**(2)**
+
 $$
 S_i^{(p)}=(1-p)S_i.
-\tag{2}
 $$
 
 Write $\delta_{\min}=\min_i(S_i-2)$. If every original marginal is nonlocal, all remain nonlocal under (1) exactly when
 
+**(3)**
+
 $$
 p\lt  p_*(P):=\frac{\delta_{\min}}{2+\delta_{\min}}.
-\tag{3}
 $$
 
 At equality, at least one marginal reaches the local CHSH boundary. In the two-input, two-output nonsignalling scenario, satisfying every CHSH facet is equivalent to Bell locality by [Fine's theorem](https://doi.org/10.1103/PhysRevLett.48.291).
@@ -49,9 +52,10 @@ $$
 
 Substitution into (3) proves
 
+**(4)**
+
 $$
 \boxed{p_*(P)\le2^{-K}.}
-\tag{4}
 $$
 
 Equivalently, uniform contamination at fraction $p\ge2^{-K}$ makes at least one of the $K$ pairwise marginals local. This holds for every allowed quantum implementation, regardless of finite dimension or the particular instruments, because every such implementation satisfies the causal constraints.
@@ -72,21 +76,23 @@ For any quantum construction with common gap $\delta_K$, its tolerance under (1)
 
 The same CHSH consequence has a local operational implementation that retains every Bob record. Independently on each source row, with probability $p$, replace Alice's recorded bit by a fair bit independent of all other variables. If $P_{\mathsf B}(\mathbf b\mid\mathbf y)$ denotes the complete Bob marginal, the resulting behavior is
 
+**(5)**
+
 $$
 \widehat P^{(p)}(a,\mathbf b\mid x,\mathbf y)
 =(1-p)P(a,\mathbf b\mid x,\mathbf y)
 +\frac{p}{2}P_{\mathsf B}(\mathbf b\mid\mathbf y).
-\tag{5}
 $$
 
 Collective nonsignalling makes $P_{\mathsf B}$ independent of $x$. Its prefix marginals obey the original temporal order, so (5) is again a valid time-ordered nonsignalling behavior. Alice's replacement bit has zero correlation with each Bob output. Therefore every pairwise CHSH value still scales exactly as $(1-p)S_i$, and (3)--(4) hold unchanged. The Bob transcript itself is preserved.
 
 Equivalently, flip Alice's bit independently with probability $\eta\in[0,1/2]$. For binary $A$, this channel is exactly (5) with $p=2\eta$. Keeping all $K$ marginals nonlocal therefore requires
 
+**(6)**
+
 $$
 \eta\lt \frac{\delta_{\min}}{2(2+\delta_{\min})}
 \le2^{-(K+1)}.
-\tag{6}
 $$
 
 The fair TONS construction attains these thresholds. Restricting $\eta$ to $[0,1/2]$ matters: for larger flip probabilities a known overall output relabelling can restore correlations.
@@ -147,15 +153,16 @@ For the entropy correction, the setting vector must be revealed causally. Delive
 
 Pairwise nonsignalling alone is insufficient. In bit notation, consider the conditional distribution
 
-$$
+**(7)**
+
+```math
 P(a,b_1,\ldots,b_K\mid x,y_1,\ldots,y_K)
 =
 \begin{cases}
 \tfrac{1}{2},&b_i=a\oplus xy_i\text{ for every }i,\\
 0,&\text{otherwise}.
 \end{cases}
-\tag{7}
-$$
+```
 
 Every individual Alice--Bob marginal is a PR box, and Alice's and each individual Bob's marginals are uniform. Every Alice--past-Bob prefix depends only on the inputs in that prefix.
 

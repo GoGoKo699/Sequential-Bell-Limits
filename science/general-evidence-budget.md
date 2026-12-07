@@ -28,12 +28,13 @@ $$
 
 For $\mu_i$ the actual marginal law of $Y_i$, define
 
+**(1)**
+
 $$
 \nu_i
 =\inf_{Q\in\mathcal L_i}
 \sum_{x,y}\mu_X(x)\mu_i(y)
 D(P_i(\cdot,\cdot\mid x,y)\|Q(\cdot,\cdot\mid x,y)).
-\tag{1}
 $$
 
 Here $\mathcal L_i$ is the Bell-local set for the relevant finite alphabets. Every link uses the same actual $\mu_X$. Formula (1) does not optimize the input distribution separately for different links. The operational background for relative-entropy Bell evidence is [van Dam, Gill and Grünwald (2005)](https://doi.org/10.1109/TIT.2005.851738), with distinctions between resource-theoretic definitions discussed by [Gallego and Aolita (2017)](https://doi.org/10.1103/PhysRevA.95.032118).
@@ -44,12 +45,13 @@ All conditionals below are needed only on events with positive probability; arbi
 
 **Theorem 1.** If $\mu_Y=\prod_i\mu_i$, then
 
+**(2)**
+
 $$
 \boxed{
 \sum_{i=1}^K\nu_i+H(A\mid X,H_K)
 \le H(A\mid X).
 }
-\tag{2}
 $$
 
 In particular, $\sum_i\nu_i\le H(A\mid X)\le\ln|\mathcal A|$.
@@ -66,19 +68,21 @@ $$
 
 and
 
+**(3)**
+
 $$
 P(B_i=b\mid X=x,Y_i=y,H=h)=P(b\mid y,h).
-\tag{3}
 $$
 
 The last identity follows from nonsignalling of the entire Bob transcript, rather than merely each Bob's individual marginal.
 
 Construct
 
+**(4)**
+
 $$
 Q_i(a,b\mid x,y)
 =\sum_h p(h)P(a\mid x,h)P(b\mid y,h).
-\tag{4}
 $$
 
 This is Bell local, with the past history serving as a hidden variable whose distribution is independent of the current inputs. On the lifted space $(H,X,Y_i,A,B_i)$, compare the true law with
@@ -91,17 +95,19 @@ $$
 
 Using (3), its relative entropy from the true lifted law is exactly
 
+**(5)**
+
 $$
 D(\widetilde p_i\|\widetilde q_i)
 =I(A:B_i\mid X,Y_i,H_{i-1}).
-\tag{5}
 $$
 
 Discarding $H$ and using data processing yields
 
+**(6)**
+
 $$
 \nu_i\le I(A:B_i\mid X,Y_i,H_{i-1}).
-\tag{6}
 $$
 
 Also $I(A:Y_i\mid X,H_{i-1})=0$. The chain rule therefore gives
@@ -122,12 +128,13 @@ The proof uses a classical local comparator, relative-entropy data processing, a
 
 For independent settings, define
 
+**(7)**
+
 $$
 \bar\nu_i
 =\sum_h p(h)\inf_{Q_h\in\mathcal L_i}
 \sum_{x,y}\mu_X(x)\mu_i(y)
 D(P_i(\cdot,\cdot\mid x,y,h)\|Q_h(\cdot,\cdot\mid x,y)).
-\tag{7}
 $$
 
 Each conditional behavior is nonsignalling across Alice and Bob $i$. Its product-of-marginals comparator gives
@@ -139,11 +146,12 @@ $$
 
 Convexity of relative entropy and of the local set also gives $\nu_i\le\bar\nu_i$. Hence
 
+**(8)**
+
 $$
 \boxed{
 \sum_i\bar\nu_i+H(A\mid X,H_K)\le H(A\mid X).
 }
-\tag{8}
 $$
 
 Equation (7) is averaged per original source use: a rare history contributes its occurrence probability. It does not assign unit weight to every postselected branch. The history must precede the tested input, and the choice of a branch cannot use future settings or outcomes. Statistical tests using these histories are different from the marginal-only tests in [statistical-evidence.md](statistical-evidence.md).
@@ -164,51 +172,58 @@ The same argument applies to the averaged conditional-history quantities. The co
 
 Define the total correlation of the input vector by
 
+**(9)**
+
 $$
 \mathrm{TC}(Y_1,\ldots,Y_K)
 =\sum_{i=1}^K H(Y_i)-H(Y_1,\ldots,Y_K)
 =\sum_{i=1}^K I(Y_{\lt i}:Y_i).
-\tag{9}
 $$
 
 The initial source remains independent of the entire input vector. Correlations here are between Bob settings, not between the source and its measurement settings.
 
 **Theorem 2.** Under the correlated external-input model of Section 1,
 
+**(10)**
+
 $$
 \boxed{
 \sum_i\nu_i+H(A\mid X,H_K)
 \le H(A\mid X)+\mathrm{TC}(Y_1,\ldots,Y_K).
 }
-\tag{10}
 $$
 
 **Proof.** Write $H=H_{i-1}$. Joint prefix causality and the external input law imply
 
+**(11)**
+
 $$
 P(y_i\mid x,a,h)=\mu(y_i\mid y_{\lt i}),\qquad
 P(y_i\mid h)=\mu(y_i\mid y_{\lt i}).
-\tag{11}
 $$
 
 In particular,
 
+**(12)**
+
 $$
 I(A:Y_i\mid X,H)=0,\qquad
 I(H:Y_i)=I(Y_{\lt i}:Y_i).
-\tag{12}
 $$
 
 The history distribution is independent of $X$, although it may be correlated with $Y_i$. The lifted comparator
+
+**(13)**
 
 $$
 \widetilde q_i(h,x,y,a,b)
 =p(h)\mu_X(x)\mu_i(y)
 P(a\mid x,h)P(b\mid y,h)
-\tag{13}
 $$
 
 is normalized, and its marginal after discarding $H$ is Bell local with the actual marginal input law. Expanding the log likelihood ratio gives
+
+**(14)**
 
 $$
 \begin{aligned}
@@ -218,7 +233,6 @@ D(\widetilde p_i\|\widetilde q_i)
 &=I(Y_{\lt i}:Y_i)
 +I(A:B_i\mid X,Y_i,H).
 \end{aligned}
-\tag{14}
 $$
 
 The first term comes from replacing $p(h,y)$ by $p(h)\mu_i(y)$; the second comes from replacing the joint conditional output law by its two marginals. Equation (11) makes $P(a\mid x,h)$ the correct Alice marginal in that second term. Nonsignalling makes $P(b\mid y,h)$ the correct Bob marginal.
@@ -229,17 +243,19 @@ Data processing, summation, (9), and the same chain rule as in Theorem 1 prove (
 
 For this design, replace $\mu_i(y)$ in (7) by the actual conditional law $\mu(y\mid y_{\lt i})$ and retain the average over $p(h)$. Call the resulting quantity $\bar\nu_i^{\mathrm{cond}}$. The product comparator still shows
 
+**(15)**
+
 $$
 \sum_i\bar\nu_i^{\mathrm{cond}}+H(A\mid X,H_K)
 \le H(A\mid X).
-\tag{15}
 $$
 
 However, forgetting the history no longer preserves the input distribution inside each branch. The correct comparison is
 
+**(16)**
+
 $$
 \nu_i\le I(Y_{\lt i}:Y_i)+\bar\nu_i^{\mathrm{cond}},
-\tag{16}
 $$
 
 obtained by using the optimized local $Q_h$ in (13). This explains why the total-correlation term is required for unconditional marginals.
@@ -270,17 +286,20 @@ be the normalized state after the Bob chain, conditioned on the public history $
 
 With natural logarithms, entanglement of formation is
 
+**(17)**
+
 $$
 E_F(\rho_{\mathsf A\mathsf B})
 =\inf_{\rho=\sum_\lambda p_\lambda|\psi_\lambda\rangle\langle\psi_\lambda|}
 \sum_\lambda p_\lambda
 S(\mathrm{Tr}_{\mathsf B}\,|\psi_\lambda\rangle\langle\psi_\lambda|).
-\tag{17}
 $$
 
 One ebit has value $\ln2$ in this convention.
 
 **Theorem 3.** For the quantum implementation just specified,
+
+**(18)**
 
 $$
 \boxed{
@@ -288,7 +307,6 @@ $$
 +\sum_h p(h)E_F(\rho^{\mathrm{res}}_{\mathsf A\mathsf B_K\mid h})
 \le E_F(\rho_0)+\mathrm{TC}(Y_1,\ldots,Y_K).
 }
-\tag{18}
 $$
 
 For independent settings the total-correlation term is zero.
@@ -313,32 +331,35 @@ Every normalized branch conditioned on $T_i=t$ is pure on $\mathsf A\mathsf B_i$
 
 For a fixed parent branch $t$ and current input $y$, completeness of the instrument gives
 
+**(19)**
+
 $$
 \rho_{\mathsf A}^{\,t}
 =\sum_c p(c\mid t,y)\rho_{\mathsf A}^{\,t,y,c}.
-\tag{19}
 $$
 
 Measuring Alice with any of her POVMs produces classical information about $C_i$ bounded by the Holevo quantity:
+
+**(20)**
 
 $$
 I(A:C_i\mid X=x,Y_i=y,T_{i-1}=t)
 \le
 S(\rho_{\mathsf A}^{\,t})
 -\sum_c p(c\mid t,y)S(\rho_{\mathsf A}^{\,t,y,c}).
-\tag{20}
 $$
 
 This is the standard [Holevo bound](https://www.mathnet.ru/eng/ppi903). Related information-versus-entanglement accounting for local measurements appears in Badziąg et al., [PRL 91, 117901](https://doi.org/10.1103/PhysRevLett.91.117901) (bibliography key BadziagEtAl2003).
 
 Average (20) over the actual $x,t,y$ distribution. Its right-hand side is the decrease $\Delta_i$ in the average pure-branch entropy of entanglement. Coarse-graining $C_i$ to $B_i$ cannot increase mutual information. Applying the lifted local-comparator argument with $T_{i-1}$ as the hidden record yields
 
+**(21)**
+
 $$
 \nu_i
 \le I(T_{i-1}:Y_i)
 +I(A:B_i\mid X,Y_i,T_{i-1})
 \le I(T_{i-1}:Y_i)+\Delta_i.
-\tag{21}
 $$
 
 The causal external-input model continues to hold after this refinement:
@@ -350,9 +371,10 @@ $$
 
 because the initial ensemble label is independent of the entire input vector, and the Kraus records are generated only from past revealed inputs. Thus
 
+**(22)**
+
 $$
 I(T_{i-1}:Y_i)=I(Y_{\lt i}:Y_i).
-\tag{22}
 $$
 
 The entropy drops telescope. If
@@ -363,18 +385,20 @@ $$
 
 then
 
+**(23)**
+
 $$
 \sum_i\nu_i+\mathcal E_K
 \le E_F(\rho_0)+\varepsilon+\mathrm{TC}(Y).
-\tag{23}
 $$
 
 For each coarse public history $h$, the refined pure states form an ensemble decomposition of the physical $\rho^{\mathrm{res}}_{\mathsf A\mathsf B_K\mid h}$. The convex-roof definition therefore gives
 
+**(24)**
+
 $$
 \sum_h p(h)E_F(\rho^{\mathrm{res}}_{\mathsf A\mathsf B_K\mid h})
 \le\mathcal E_K.
-\tag{24}
 $$
 
 Combining (23) and (24), and taking $\varepsilon\downarrow0$, proves (18). $\square$
@@ -395,10 +419,11 @@ For completeness, the monotonicity follows by applying the local instrument to a
 
 Consequently, (18) remains true with the residual term replaced by
 
+**(25)**
+
 $$
 \mathbb E_{X,A,H_K}
 E_F(\omega_{\mathsf A'\mathsf B_K\mid X,A,H_K}).
-\tag{25}
 $$
 
 If Alice's instrument destroys all entanglement, (25) is zero. The pre-Alice residual in (18) refers to the explicitly deferred experiment; it should not be described as entanglement left after a destructive Alice readout.

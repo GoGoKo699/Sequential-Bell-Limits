@@ -32,13 +32,14 @@ $$
 
 Every alternative uses the same prescribed input law as the observed experiment. Define the actual-design relative entropy to this set by
 
+**(1)**
+
 $$
 \nu_i
 =\inf_{Q\in\mathcal L}
 \sum_{x,y}\mu_X(x)\mu_i(y)
 D\!\left(P_i(\cdot,\cdot\mid x,y)
 \middle\|Q(\cdot,\cdot\mid x,y)\right).
-\tag{1}
 $$
 
 Thus $\nu_i=\inf_{Q\in\mathcal L}D(p_i\|q_i)$, with $q_i=\mu_X\mu_iQ$. The conventions are $0\ln(0/q)=0$ and $p\ln(p/0)=+\infty$ for $p\gt 0$.
@@ -55,12 +56,13 @@ $$
 
 A randomized test $\varphi_i$ takes these data and randomness independent of the experiment, and returns $1$ to certify nonlocality. Assume
 
+**(2)**
+
 $$
 \Pr_{p_i^{\otimes n}}[\varphi_i=1]\ge1-\beta_i,
 \qquad
 \sup_{Q\in\mathcal L}
 \Pr_{q_i^{\otimes n}}[\varphi_i=1]\le\alpha_i,
-\tag{2}
 $$
 
 where $0\lt \alpha_i\lt 1-\beta_i\lt 1$. The type-I requirement can be stronger, for example validity against local devices with memory; requiring validity against all iid local alternatives already suffices for the lower bound.
@@ -74,9 +76,10 @@ $$
 
 **Lemma 1.** Every test satisfying (2) obeys
 
+**(3)**
+
 $$
 \boxed{n\nu_i\ge c_i.}
-\tag{3}
 $$
 
 **Proof.** Fix any local $Q$, and let $s$ and $t$ be the certification probabilities under the true and local distributions. The test, including its independent randomization, is a stochastic channel. Relative-entropy data processing gives
@@ -98,9 +101,10 @@ Let $S_i$ be the largest of the eight signed CHSH orientations of $P_i$, and set
 
 **Lemma 2.** If $S_i\gt 2$, then
 
+**(4)**
+
 $$
 \boxed{\nu_i\le\ln(1+\delta_i/2).}
-\tag{4}
 $$
 
 If $S_i\le2$, then $\nu_i=0$.
@@ -123,9 +127,10 @@ The bound is conservative. It does not assert that the whitening alternative is 
 
 The [weighted causal bound](causal-bound.md) remains valid when the CHSH orientation is maximized separately at each stage. Its posterior potential is invariant under these relabellings. Therefore
 
+**(5)**
+
 $$
 \sum_{i=1}^K2^{i-1}\delta_i\le2.
-\tag{5}
 $$
 
 Tests satisfying (2) have $\nu_i\gt 0$ by Lemma 1. Each marginal is consequently nonlocal, so $\delta_i\gt 0$, and Lemma 2 can be rearranged to give
@@ -136,24 +141,28 @@ $$
 
 Combining this inequality with (5) proves the evidence constraint
 
+**(6)**
+
 $$
 \boxed{
 \sum_{i=1}^K2^{i-1}(e^{\nu_i}-1)\le1
 }
 \qquad\text{when every selected marginal is nonlocal.}
-\tag{6}
 $$
 
 For unequal error requirements, (3) yields the finite-$n$ necessary condition
+
+**(7)**
 
 $$
 \boxed{
 \sum_{i=1}^K2^{i-1}\left(e^{c_i/n}-1\right)\le1.
 }
-\tag{7}
 $$
 
 In particular, if all tests have common levels $\alpha_i=\alpha$, $\beta_i=\beta$, then
+
+**(8)**
 
 $$
 \boxed{
@@ -162,7 +171,6 @@ n\ge
 {\ln\!\left(1+\dfrac{1}{2^K-1}\right)}
 =\frac{d(1-\beta\|\alpha)}{-\ln(1-2^{-K})}.
 }
-\tag{8}
 $$
 
 The ceiling of the right-hand side is understood for integer $n$. At fixed nontrivial error probabilities this is $\Omega(2^K)$. For fixed $0\lt \beta\lt 1$ and $\alpha\to0$,

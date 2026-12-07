@@ -155,14 +155,14 @@ Pairwise nonsignalling alone is insufficient. In bit notation, consider the cond
 
 **(7)**
 
-$$
+```math
 P(a,b_1,\ldots,b_K\mid x,y_1,\ldots,y_K)
 =
 \begin{cases}
 \tfrac{1}{2},&b_i=a\oplus xy_i\text{ for every }i,\\
 0,&\text{otherwise}.
 \end{cases}
-$$
+```
 
 Every individual Alice--Bob marginal is a PR box, and Alice's and each individual Bob's marginals are uniform. Every Alice--past-Bob prefix depends only on the inputs in that prefix.
 
